@@ -13,12 +13,12 @@ const projects = [
   {
     number: '01',
     name: 'FLOWVA',
-    type: 'Marketplace · Creative tools',
-    description: 'A global digital marketplace concept where creators can sell templates and buyers can discover, purchase, and edit supported designs through an integrated browser-based editor.',
-    stack: ['React', 'Node.js', 'Express', 'Prisma', 'Payments'],
+    type: 'Global template marketplace · Browser editor',
+    description: 'A global marketplace for buying and selling creative templates, connected to a browser-based editor. The platform brings creator storefronts, template discovery, checkout, downloads and editing into one connected experience.',
+    stack: ['React', 'Node.js', 'Express', 'Prisma', 'Solana / Helio'],
     status: 'In development',
-    link: null,
-    linkLabel: null,
+    link: 'https://github.com/City-boy1/flowva-frontend',
+    linkLabel: 'Frontend repository',
     accent: 'mint',
     visual: 'market',
     image: '/images/flowva-marketplace.webp'
@@ -26,12 +26,12 @@ const projects = [
   {
     number: '02',
     name: 'ShopLink',
-    type: 'Commerce · Storefronts',
-    description: 'A commerce platform for businesses to launch branded storefronts, manage products and orders, coordinate delivery, and accept payments—with a responsive seller dashboard.',
-    stack: ['React', 'Node.js', 'Express', 'Database', 'Paystack'],
+    type: 'Commerce platform · Storefronts',
+    description: 'A storefront and commerce platform built to help small businesses present products online and manage orders, delivery, payments and customer relationships through a seller dashboard.',
+    stack: ['React', 'Node.js', 'Express', 'Paystack', 'REST APIs'],
     status: 'In development',
-    link: null,
-    linkLabel: null,
+    link: 'https://github.com/City-boy1/Shop-link-frontend',
+    linkLabel: 'Frontend repository',
     accent: 'blue',
     visual: 'shop',
     image: '/images/shoplink-storefront.webp'
@@ -39,28 +39,15 @@ const projects = [
   {
     number: '03',
     name: 'DELVA AI',
-    type: 'AI · Creative technology',
-    description: 'An AI-assisted animation concept exploring a guided workflow that helps creators move from an idea to an animated result with less technical friction.',
-    stack: ['React', 'Vite', 'Node.js', 'AI integration'],
-    status: 'Early build',
-    link: null,
-    linkLabel: null,
+    type: 'AI-powered creative tool · Animation',
+    description: 'An AI animation product in development, designed around a guided creative workflow that helps people turn ideas into animated content. The project has a React frontend and a separate Node.js backend.',
+    stack: ['React', 'Vite', 'Node.js', 'Express', 'AI integration'],
+    status: 'In development',
+    link: 'https://github.com/City-boy1/Delva-AI',
+    linkLabel: 'Frontend repository',
     accent: 'violet',
     visual: 'ai',
     image: '/images/delva-ai.webp'
-  },
-  {
-    number: '04',
-    name: 'Product Store',
-    type: 'Full-stack practice project',
-    description: 'A full-stack product management application for creating, viewing, and managing products through a React interface connected to an Express API and database.',
-    stack: ['React', 'Vite', 'Express', 'MongoDB'],
-    status: 'Learning project',
-    link: null,
-    linkLabel: null,
-    accent: 'amber',
-    visual: 'store',
-    image: null
   }
 ];
 

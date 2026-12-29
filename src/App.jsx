@@ -34,6 +34,7 @@ const projects = [
     stack: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT', 'AWS S3'],
     status: 'In development',
     links: [
+      { label: 'Frontend', url: 'https://github.com/City-boy1/Ecommerce-frontend' },
       { label: 'Backend', url: 'https://github.com/City-boy1/lumora-backend' }
     ],
     accent: 'gold', visual: 'shop',
@@ -130,18 +131,19 @@ function ProjectVisual({ project }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const nav = [['About', '#about'], ['Expertise', '#skills'], ['Projects', '#projects'], ['Contact', '#contact']];
 
   return (
-    <div className="site-shell">
+    <div className={`site-shell ${lightMode ? 'theme-light' : ''}`}>
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark">AS<span>.</span></span><span className="brand-name">ASIEDU SETH</span></a>
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           {nav.map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={14}/></a>
         </nav>
-        <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
+        <div className="header-tools"><button className="lamp-pull" type="button" onClick={() => setLightMode(!lightMode)} aria-label={lightMode ? "Switch to dark mode" : "Pull the lamp to switch to light mode"} aria-pressed={lightMode}><span className="pull-cord"/><span className="pull-knob"><span/></span><span className="lamp-hint">{lightMode ? "LIGHT ON" : "PULL FOR LIGHT"}</span></button><button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></div>
       </header>
 
       <main>
@@ -199,6 +201,15 @@ function App() {
           </div>
         </section>
 
+
+        <section className="launchpad section-wrap section-block" id="try-my-apps">
+          <SectionHeading eyebrow="04 / BUILT TO BE USED" title={<>Don't just view them.<br/><span>Try the products.</span></>} note="These are real applications I've been building. Choose what you want to do and jump straight into the experience."/>
+          <div className="launch-grid">
+            <article className="launch-card launch-flowva"><div className="launch-card-top"><span className="launch-index">01 / CREATOR MARKETPLACE</span><span className="launch-symbol">✳</span></div><h3>FLOWVA</h3><p>A global space to discover, sell and edit digital templates.</p><div className="launch-actions"><a href="https://flowvamarket.vercel.app" target="_blank" rel="noreferrer">I want to sell templates <ArrowUpRight size={15}/></a><a href="https://flowvamarket.vercel.app" target="_blank" rel="noreferrer">I want to buy templates <ArrowUpRight size={15}/></a><a href="https://city-boy1.github.io/flowva-editor/" target="_blank" rel="noreferrer">I want to edit a template <ArrowUpRight size={15}/></a></div></article>
+            <article className="launch-card launch-shoplink"><div className="launch-card-top"><span className="launch-index">02 / BUSINESS TOOLKIT</span><span className="launch-symbol">↗</span></div><h3>ShopLink</h3><p>Ready to build your WhatsApp or online business storefront?</p><a className="launch-primary" href="https://shoplink-frontend.vercel.app" target="_blank" rel="noreferrer">Build my business <ArrowUpRight size={16}/></a></article>
+            <article className="launch-card launch-lumora"><div className="launch-card-top"><span className="launch-index">03 / ONLINE MARKET</span><span className="launch-symbol">◈</span></div><h3>Lumora Market</h3><p>Explore the marketplace experience and discover products.</p><a className="launch-primary" href="https://lumoramarket.vercel.app" target="_blank" rel="noreferrer">Explore Lumora <ArrowUpRight size={16}/></a></article>
+          </div>
+        </section>
         <section className="approach section-wrap section-block">
           <div className="approach-panel"><div><span className="eyebrow">04 / HOW I APPROACH THE WORK</span><h2>Build with purpose.<br/><span>Improve with every iteration.</span></h2></div><div className="approach-points"><div><Layers3/><span><b>Think in systems</b><small>Understand how the pieces fit together, not just how they look.</small></span></div><div><Code2/><span><b>Stay hands-on</b><small>Learn through experiments, practical projects, and solving problems.</small></span></div><div><Globe2/><span><b>Keep the user in mind</b><small>Make experiences clear, accessible, and useful.</small></span></div></div></div>
         </section>

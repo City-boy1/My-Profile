@@ -216,3 +216,71 @@ body{
 @media(prefers-reduced-motion:reduce){
   .portrait-frame,.portrait-orbit,.portrait-glow,.float-chip,.float-spark{animation:none!important}
 }
+
+/* Hanging lamp pull and accessible light theme */
+.header-tools{display:flex;align-items:center;gap:18px}
+.lamp-pull{position:relative;display:flex;align-items:center;gap:7px;flex-direction:column;min-width:82px;padding:0 5px 2px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.pull-cord{height:23px;width:1px;background:linear-gradient(#d6c78d,#8e815b);display:block;transform-origin:top;transition:height .2s}
+.pull-knob{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff0b1,#c99b43);box-shadow:0 0 0 4px rgba(225,188,105,.1),0 4px 12px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s}
+.pull-knob span{width:5px;height:5px;border-radius:50%;background:#70501e}
+.lamp-hint{font:7px var(--mono);letter-spacing:1px;white-space:nowrap}
+.lamp-pull:hover .pull-cord{height:29px}.lamp-pull:active .pull-knob{transform:translateY(5px)}
+.lamp-pull[aria-pressed="true"] .pull-knob{background:linear-gradient(145deg,#fff7c9,#f4cf5b);box-shadow:0 0 0 5px rgba(244,207,91,.15),0 0 24px rgba(244,207,91,.45)}
+/* Show full project screenshots without cropping their interface */
+.project-screenshot-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:16px 16px 42px;align-items:stretch}
+.project-shot{position:relative;min-width:0;min-height:0;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:9px;background:rgba(5,11,15,.58);display:grid;place-items:center}
+.project-shot img{width:100%;height:100%;display:block;object-fit:contain;object-position:center;background:transparent;padding:5px;transition:transform .55s ease}
+.project-shot:hover img{transform:scale(1.025)}
+.project-screenshot-grid.count-1{grid-template-columns:minmax(0,1fr);padding:12px 13% 42px}
+.project-screenshot-grid.count-1 .project-shot{max-width:none;width:100%;justify-self:stretch}
+.project-shot figcaption{z-index:1}
+.project-visual{min-width:0}
+.launchpad{border-top:1px solid var(--line)}
+.launch-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.launch-card{min-width:0;display:flex;flex-direction:column;padding:25px;background:linear-gradient(145deg,#14212b,#0d171f);border:1px solid var(--line);border-radius:10px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.launch-card:hover{transform:translateY(-5px);border-color:rgba(131,185,154,.45);box-shadow:0 20px 55px rgba(0,0,0,.2)}
+.launch-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.launch-index{font:8px var(--mono);letter-spacing:1.2px;color:#91a0ae}
+.launch-symbol{font-size:25px;color:var(--green)}
+.launch-card h3{font-size:30px;letter-spacing:-1.2px;margin:28px 0 8px}
+.launch-card p{font-size:12px;line-height:1.8;color:var(--muted);min-height:45px;margin:0 0 22px}
+.launch-actions{display:grid;gap:8px;margin-top:auto}
+.launch-actions a,.launch-primary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid rgba(131,185,154,.22);border-radius:5px;color:var(--green);font-size:11px;font-weight:700;transition:background .2s,color .2s}
+.launch-actions a:hover,.launch-primary:hover{background:var(--green);color:#09120e}
+.launch-primary{margin-top:auto;background:var(--green);color:#09120e;justify-content:center}
+.launch-shoplink .launch-symbol{color:#81c8ff}.launch-lumora .launch-symbol{color:#d8bb86}
+.launch-shoplink .launch-primary{background:#8dc7ef;border-color:#8dc7ef}.launch-lumora .launch-primary{background:#d8bb86;border-color:#d8bb86}
+@media(max-width:850px){.launch-grid{grid-template-columns:1fr 1fr}.launch-flowva{grid-column:1/-1}}
+@media(max-width:650px){.header-tools{gap:10px}.lamp-pull{min-width:68px}.lamp-hint{font-size:6px}.pull-cord{height:16px}.launch-grid{grid-template-columns:1fr}.launch-flowva{grid-column:auto}.launch-card{padding:22px}.project-screenshot-grid{padding:10px 9px 38px;gap:6px}.project-screenshot-grid.count-1{padding:10px 8px 38px}.project-shot img{padding:2px}}
+/* Warm, high-contrast light theme */
+.site-shell.theme-light{--bg:#f4f6f1;--panel:#fff;--panel2:#edf1e9;--text:#17231c;--muted:#58675d;--line:rgba(31,55,39,.15);--green:#28764c;--green-dark:#1d633d;--accent:#28764c;color:var(--text);background:#f4f6f1}
+.theme-light .topbar{background:rgba(248,250,246,.94);border-bottom-color:rgba(31,55,39,.14);box-shadow:0 8px 30px rgba(28,47,34,.06)}
+.theme-light .brand-name,.theme-light .nav-links>a{color:#46564b}
+.theme-light .nav-links .nav-contact{background:#28764c;color:#fff;border-color:#28764c}
+.theme-light .hero h2 em,.theme-light .hero-description,.theme-light .heading-row p,.theme-light .about-detail p,.theme-light .project-info>p,.theme-light .contact-layout>div:first-child>p{color:#526257}
+.theme-light .hero-meta,.theme-light .availability,.theme-light .eyebrow,.theme-light .skills-footnote{color:#28764c}
+.theme-light .button-primary{background:#28764c;color:#fff}
+.theme-light .button-quiet{color:#26382c;border-color:rgba(31,55,39,.28)}
+.theme-light .section-block{border-top-color:rgba(31,55,39,.13)}
+.theme-light .heading-row h2,.theme-light .project-info h3,.theme-light .launch-card h3,.theme-light .skill-card h3,.theme-light .about-lead p,.theme-light .approach h2,.theme-light .contact h2{color:#17231c}
+.theme-light .education-card,.theme-light .skill-card,.theme-light .project-card,.theme-light .approach-panel,.theme-light .contact-card,.theme-light .launch-card{background:linear-gradient(145deg,#fff,#edf2eb);border-color:rgba(31,55,39,.14);box-shadow:0 12px 35px rgba(32,54,37,.055)}
+.theme-light .education-label,.theme-light .project-links,.theme-light .project-status,.theme-light .project-stack span,.theme-light .skill-list span,.theme-light .about-tags span{color:#28764c}
+.theme-light .project-meta,.theme-light .launch-index{color:#647368}
+.theme-light .project-status,.theme-light .project-stack span,.theme-light .skill-list span,.theme-light .about-tags span{border-color:rgba(40,118,76,.2);background:rgba(40,118,76,.055)}
+.theme-light .project-visual{background:#e5ebe3;border-color:rgba(31,55,39,.14)}
+.theme-light .project-shot{background:#fff;border-color:rgba(31,55,39,.13)}
+.theme-light .project-image-label{background:rgba(255,255,255,.88);color:#23352a;border-color:rgba(31,55,39,.15)}
+.theme-light .approach-points small,.theme-light .approach-points b,.theme-light .contact-label,.theme-light .social-link{color:#526257}
+.theme-light .contact-divider{background:rgba(31,55,39,.15)}
+.theme-light .email-link,.theme-light .back-top,.theme-light .launch-actions a,.theme-light .launch-primary{color:#28764c}
+.theme-light .launch-primary{background:#dcece0;border-color:#b9d7c1}
+.theme-light .launch-shoplink .launch-primary{background:#dceefa;border-color:#c3deef;color:#205b7e}
+.theme-light .launch-lumora .launch-primary{background:#f4ead8;border-color:#e5d2ad;color:#76592a}
+.theme-light .nav-links{background:rgba(248,250,246,.98)}
+.theme-light .float-card{background:rgba(255,255,255,.94);color:#25382b;border-color:rgba(40,118,76,.22)}
+.theme-light .footer{border-top-color:rgba(31,55,39,.15)}
+.theme-light .footer-note,.theme-light .copyright{color:#657369}
+.theme-light .portrait-frame{background:transparent;border-color:transparent;box-shadow:none}
+.theme-light .portrait-tag{color:#fff}
+.theme-light .launch-actions a:hover{background:#28764c;color:#fff}
+@media(prefers-reduced-motion:reduce){.lamp-pull *,.launch-card,.project-shot img{transition:none!important}}

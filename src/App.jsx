@@ -11,43 +11,65 @@ const linkedin = 'https://www.linkedin.com/in/asiedu-seth-56872544b/';
 
 const projects = [
   {
-    number: '01',
-    name: 'FLOWVA',
-    type: 'Global template marketplace · Browser editor',
-    description: 'A global marketplace for buying and selling creative templates, connected to a browser-based editor. The platform brings creator storefronts, template discovery, checkout, downloads and editing into one connected experience.',
-    stack: ['React', 'Node.js', 'Express', 'Prisma', 'Solana / Helio'],
+    number: '01', name: 'FLOWVA',
+    type: 'Global creative marketplace · Template editor',
+    description: 'A global marketplace for discovering, buying and selling creative templates, with a connected browser editor. The product brings template discovery, creator accounts, checkout, downloads and editing into one workflow.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis'],
     status: 'In development',
-    link: 'https://github.com/City-boy1/flowva-frontend',
-    linkLabel: 'Frontend repository',
-    accent: 'mint',
-    visual: 'market',
-    image: '/images/flowva-marketplace.webp'
+    links: [
+      { label: 'Frontend', url: 'https://github.com/City-boy1/flowva-frontend' },
+      { label: 'Backend', url: 'https://github.com/City-boy1/flowva-backend' },
+      { label: 'Editor', url: 'https://github.com/City-boy1/flowva-editor' }
+    ],
+    accent: 'mint', visual: 'market', image: '/images/flowva-marketplace.webp'
   },
   {
-    number: '02',
-    name: 'ShopLink',
-    type: 'Commerce platform · Storefronts',
-    description: 'A storefront and commerce platform built to help small businesses present products online and manage orders, delivery, payments and customer relationships through a seller dashboard.',
-    stack: ['React', 'Node.js', 'Express', 'Paystack', 'REST APIs'],
+    number: '02', name: 'ShopLink',
+    type: 'Commerce platform · Business storefronts',
+    description: 'A commerce platform that gives small businesses a public online storefront and tools to manage products, orders, customers, delivery and payments. Buyers can browse and order without creating an account.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'Paystack'],
     status: 'In development',
-    link: 'https://github.com/City-boy1/Shop-link-frontend',
-    linkLabel: 'Frontend repository',
-    accent: 'blue',
-    visual: 'shop',
-    image: '/images/shoplink-storefront.webp'
+    links: [
+      { label: 'Frontend', url: 'https://github.com/City-boy1/Shop-link-frontend' },
+      { label: 'Backend', url: 'https://github.com/City-boy1/Shop-link-backend' }
+    ],
+    accent: 'blue', visual: 'shop', image: '/images/shoplink-storefront.webp'
   },
   {
-    number: '03',
-    name: 'DELVA AI',
-    type: 'AI-powered creative tool · Animation',
-    description: 'An AI animation product in development, designed around a guided creative workflow that helps people turn ideas into animated content. The project has a React frontend and a separate Node.js backend.',
-    stack: ['React', 'Vite', 'Node.js', 'Express', 'AI integration'],
-    status: 'In development',
-    link: 'https://github.com/City-boy1/Delva-AI',
-    linkLabel: 'Frontend repository',
-    accent: 'violet',
-    visual: 'ai',
-    image: '/images/delva-ai.webp'
+    number: '03', name: 'DELVA AI',
+    type: 'AI creative studio · Video generation',
+    description: 'An AI creative studio being developed for text-to-video and image-to-video workflows. Its planned generation pipeline uses ComfyUI and Wan 2.2, with a separate API for job submission, progress and output retrieval.',
+    stack: ['React', 'Vite', 'Node.js', 'Express', 'ComfyUI', 'Wan 2.2'],
+    status: 'Phase 1',
+    links: [
+      { label: 'Frontend', url: 'https://github.com/City-boy1/Delva-AI' },
+      { label: 'Backend', url: 'https://github.com/City-boy1/Delva-AI-Backend-' }
+    ],
+    accent: 'violet', visual: 'ai'
+  },
+  {
+    number: '04', name: 'Pharmacy Management System',
+    type: 'Multi-tenant business application',
+    description: 'A pharmacy management application with a dedicated frontend and API backend. The backend is built around tenant-aware data, authenticated access and operational data handling for pharmacy workflows.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'CSV / Excel'],
+    status: 'Built in progress',
+    links: [
+      { label: 'Frontend', url: 'https://github.com/City-boy1/Pharmacy-Frontend-' },
+      { label: 'Backend', url: 'https://github.com/City-boy1/PHARMACY-BACKEND' }
+    ],
+    accent: 'yellow', visual: 'pharmacy'
+  },
+  {
+    number: '05', name: 'Lighthouse Church',
+    type: 'Church website · Admin dashboard',
+    description: 'A public church website paired with an admin dashboard and API backend. The system supports content and media management, with protected admin access and cloud-hosted media.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Cloudinary', 'JWT'],
+    status: 'Deployed project',
+    links: [
+      { label: 'Frontend', url: 'https://github.com/City-boy1/LIGHT-HOUSE-FRONTEND' },
+      { label: 'Backend', url: 'https://github.com/City-boy1/LIGHT-HOUSE-BACKEND' }
+    ],
+    accent: 'gold', visual: 'church'
   }
 ];
 
@@ -80,6 +102,8 @@ function ProjectVisual({ project }) {
       {project.visual === 'shop' && <div className="shop-ui"><div className="shop-banner">Good things,<br/>beautifully made.</div><div className="shop-products"><span /><span /><span /></div><div className="shop-pill">EXPLORE COLLECTION <ArrowUpRight size={12}/></div></div>}
       {project.visual === 'ai' && <div className="ai-ui"><div className="ai-orbit orbit-one" /><div className="ai-orbit orbit-two" /><div className="ai-core"><Sparkles size={28}/></div><span className="ai-label">IMAGINE → CREATE</span></div>}
       {project.visual === 'store' && <div className="store-ui"><div className="store-nav">PRODUCTS <span>＋</span></div><div className="store-items"><span /><span /><span /></div><div className="store-lines"><i/><i/><i/></div></div>}
+      {project.visual === 'pharmacy' && <div className="project-concept pharmacy-concept"><span className="concept-symbol">✚</span><b>PHARMACY</b><small>INVENTORY · SALES · MANAGEMENT</small><div className="concept-bars"><i/><i/><i/></div></div>}
+      {project.visual === 'church' && <div className="project-concept church-concept"><span className="concept-symbol">✦</span><b>LIGHTHOUSE</b><small>CHURCH WEBSITE & ADMIN</small><div className="concept-bars"><i/><i/><i/></div></div>}
       </div>
     </div>
   );
@@ -149,7 +173,7 @@ function App() {
           <div className="project-list">
             {projects.map((project, index) => <article className="project-card" key={project.name}>
               <ProjectVisual project={project}/>
-              <div className="project-info"><div className="project-meta"><span>{project.number} / {project.type}</span><span className="project-status">{project.status}</span></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-stack">{project.stack.map(item => <span key={item}>{item}</span>)}</div><div className="project-links">{project.link ? <a href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} <ExternalLink size={14}/></a> : <span className="project-private">Details available on request</span>}</div></div>
+              <div className="project-info"><div className="project-meta"><span>{project.number} / {project.type}</span><span className="project-status">{project.status}</span></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-stack">{project.stack.map(item => <span key={item}>{item}</span>)}</div><div className="project-links">{project.links?.map(item => <a key={item.label} href={item.url} target="_blank" rel="noreferrer">{item.label} <ExternalLink size={13}/></a>)}</div></div>
             </article>)}
           </div>
         </section>

@@ -14,49 +14,53 @@ const projects = [
     number: '01',
     name: 'FLOWVA',
     type: 'Marketplace · Creative tools',
-    description: 'A digital marketplace concept connecting people who create useful templates with people who need them, with an integrated browser-based editing experience.',
+    description: 'A global digital marketplace concept where creators can sell templates and buyers can discover, purchase, and edit supported designs through an integrated browser-based editor.',
     stack: ['React', 'Node.js', 'Express', 'Prisma', 'Payments'],
     status: 'In development',
     link: null,
     linkLabel: null,
     accent: 'mint',
-    visual: 'market'
+    visual: 'market',
+    image: '/images/flowva-marketplace.webp'
   },
   {
     number: '02',
     name: 'ShopLink',
     type: 'Commerce · Storefronts',
-    description: 'A commerce platform focused on helping businesses present products online and manage orders, delivery, payments, and customer interactions.',
+    description: 'A commerce platform for businesses to launch branded storefronts, manage products and orders, coordinate delivery, and accept payments—with a responsive seller dashboard.',
     stack: ['React', 'Node.js', 'Express', 'Database', 'Paystack'],
     status: 'In development',
     link: null,
     linkLabel: null,
     accent: 'blue',
-    visual: 'shop'
+    visual: 'shop',
+    image: '/images/shoplink-storefront.webp'
   },
   {
     number: '03',
     name: 'DELVA AI',
     type: 'AI · Creative technology',
-    description: 'An early-stage project exploring how AI can make animation creation more approachable through a guided creative workflow.',
+    description: 'An AI-assisted animation concept exploring a guided workflow that helps creators move from an idea to an animated result with less technical friction.',
     stack: ['React', 'Vite', 'Node.js', 'AI integration'],
     status: 'Early build',
     link: null,
     linkLabel: null,
     accent: 'violet',
-    visual: 'ai'
+    visual: 'ai',
+    image: '/images/delva-ai.webp'
   },
   {
     number: '04',
     name: 'Product Store',
     type: 'Full-stack practice project',
-    description: 'A full-stack product management application built to practise connecting a React interface to an API and database.',
+    description: 'A full-stack product management application for creating, viewing, and managing products through a React interface connected to an Express API and database.',
     stack: ['React', 'Vite', 'Express', 'MongoDB'],
     status: 'Learning project',
     link: null,
     linkLabel: null,
     accent: 'amber',
-    visual: 'store'
+    visual: 'store',
+    image: null
   }
 ];
 
@@ -80,12 +84,16 @@ function SectionHeading({ eyebrow, title, note }) {
 
 function ProjectVisual({ project }) {
   return (
-    <div className={`project-visual ${project.accent} ${project.visual}`} aria-hidden="true">
+    <div className={`project-visual ${project.accent} ${project.visual}`}>
+      {project.image ? <img className="project-screenshot" src={project.image} alt={`${project.name} interface screenshot`} loading="lazy" /> : <div className="project-placeholder"><Code2 size={34}/><span>BUILD IN PROGRESS</span></div>}
+      <div className="project-image-label">{project.name} / PRODUCT PREVIEW</div>
+      <div className="visual-fallback" aria-hidden="true">
       <div className="visual-top"><span /><span /><span /><i>{project.name}</i></div>
       {project.visual === 'market' && <div className="market-ui"><div className="mock-sidebar" /><div className="mock-content"><b>Make room for ideas.</b><div className="mock-cards"><span /><span /><span /></div><small>YOUR NEXT GREAT FIND</small></div></div>}
       {project.visual === 'shop' && <div className="shop-ui"><div className="shop-banner">Good things,<br/>beautifully made.</div><div className="shop-products"><span /><span /><span /></div><div className="shop-pill">EXPLORE COLLECTION <ArrowUpRight size={12}/></div></div>}
       {project.visual === 'ai' && <div className="ai-ui"><div className="ai-orbit orbit-one" /><div className="ai-orbit orbit-two" /><div className="ai-core"><Sparkles size={28}/></div><span className="ai-label">IMAGINE → CREATE</span></div>}
       {project.visual === 'store' && <div className="store-ui"><div className="store-nav">PRODUCTS <span>＋</span></div><div className="store-items"><span /><span /><span /></div><div className="store-lines"><i/><i/><i/></div></div>}
+      </div>
     </div>
   );
 }
@@ -114,7 +122,7 @@ function App() {
               <p className="hero-kicker">HELLO, I'M</p>
               <h1>Asiedu <span>Seth.</span></h1>
               <h2>Full-Stack Developer.<br/><em>Building for the web.</em></h2>
-              <p className="hero-description">I design and develop web applications from the user interface to the server-side systems that power them. My work combines practical problem-solving, clean interfaces, and reliable functionality.</p>
+              <p className="hero-description">I turn ideas into responsive digital products—building thoughtful interfaces, practical backend systems, and full-stack experiences that solve real problems.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a>
                 <a className="button button-quiet" href="#contact">Get in touch <ArrowRight size={16}/></a>
@@ -122,12 +130,12 @@ function App() {
               <div className="hero-meta"><span><i/> BASED IN GHANA</span><span>FRONTEND · BACKEND · FULL-STACK</span></div>
             </div>
           </div>
-          <div className="hero-art">
-            <div className="art-grid"/>
-            <div className="art-orbit orbit-a"/><div className="art-orbit orbit-b"/>
-            <div className="art-center"><span className="art-monogram">AS</span><span className="art-caption">IDEAS INTO<br/>INTERFACES</span></div>
+          <div className="hero-art hero-portrait">
+            <div className="portrait-frame"><img src="/images/asiedu-seth.webp" alt="Portrait of Asiedu Seth" fetchPriority="high"/><span className="portrait-tag">ASIEDU SETH · DEVELOPER</span></div>
+            <div className="portrait-glow"/>
+            
             <div className="float-card float-code"><Code2 size={16}/><span>const idea = build();</span></div>
-            <div className="float-card float-stack"><span className="stack-dot"/> LEARNING · BUILDING · IMPROVING</div>
+            <div className="float-card float-stack"><span className="stack-dot"/> DESIGN · DEVELOP · DEPLOY</div>
             <div className="art-index">PORTFOLIO / 2026</div>
           </div>
           <a href="#about" className="scroll-cue"><ArrowDown size={14}/> SCROLL TO EXPLORE</a>
@@ -142,7 +150,7 @@ function App() {
         </section>
 
         <section className="skills section-wrap section-block" id="skills">
-          <SectionHeading eyebrow="02 / MY TOOLKIT" title={<>Tools I use to<br/><span>bring ideas to life.</span></>} note="My current focus is the MERN stack: MongoDB, Express.js, React, and Node.js, alongside HTML, CSS, and JavaScript."/>
+          <SectionHeading eyebrow="02 / MY TOOLKIT" title={<>Tools I use to<br/><span>bring ideas to life.</span></>} note="The technologies behind my work, from interface development to APIs, data, version control, and deployment."/>
           <div className="skill-grid">
             {skillGroups.map((group, index) => { const Icon = group.icon; return <article className="skill-card" key={group.title}><div className="skill-card-top"><span className="skill-icon"><Icon size={19}/></span><span className="skill-number">0{index + 1}</span></div><h3>{group.title}</h3><div className="skill-list">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></article>; })}
           </div>

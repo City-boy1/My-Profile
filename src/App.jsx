@@ -65,9 +65,9 @@ const projects = [
 ];
 
 const skillGroups = [
-  { title: 'Frontend', icon: MonitorSmartphone, skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Responsive UI'] },
-  { title: 'Backend & data', icon: Terminal, skills: ['Node.js', 'Express.js', 'MongoDB', 'REST APIs'] },
-  { title: 'Tools & workflow', icon: GitBranch, skills: ['Git', 'GitHub', 'Vite', 'API integration', 'Debugging', 'Deployment basics'] }
+  { title: 'Frontend', icon: MonitorSmartphone, skills: [{name:'HTML5',logo:'html5',color:'E34F26'},{name:'CSS3',logo:'css3',color:'1572B6'},{name:'JavaScript',logo:'javascript',color:'F7DF1E'},{name:'React',logo:'react',color:'61DAFB'},{name:'Responsive UI'}] },
+  { title: 'Backend & data', icon: Terminal, skills: [{name:'Node.js',logo:'nodedotjs',color:'5FA04E'},{name:'Express.js',logo:'express',color:'FFFFFF'},{name:'MongoDB',logo:'mongodb',color:'47A248'},{name:'REST APIs'}] },
+  { title: 'Tools & workflow', icon: GitBranch, skills: [{name:'Git',logo:'git',color:'F05032'},{name:'GitHub',logo:'github',color:'FFFFFF'},{name:'Vite',logo:'vite',color:'646CFF'},{name:'API integration'},{name:'Debugging'},{name:'Deployment basics'}] }
 ];
 
 function SectionHeading({ eyebrow, title, note }) {
@@ -152,7 +152,7 @@ function App() {
         <section className="skills section-wrap section-block" id="skills">
           <SectionHeading eyebrow="02 / MY TOOLKIT" title={<>Tools I use to<br/><span>bring ideas to life.</span></>} note="The technologies behind my work, from interface development to APIs, data, version control, and deployment."/>
           <div className="skill-grid">
-            {skillGroups.map((group, index) => { const Icon = group.icon; return <article className="skill-card" key={group.title}><div className="skill-card-top"><span className="skill-icon"><Icon size={19}/></span><span className="skill-number">0{index + 1}</span></div><h3>{group.title}</h3><div className="skill-list">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></article>; })}
+            {skillGroups.map((group, index) => { const Icon = group.icon; return <article className="skill-card" key={group.title}><div className="skill-card-top"><span className="skill-icon"><Icon size={19}/></span><span className="skill-number">0{index + 1}</span></div><h3>{group.title}</h3><div className="skill-list">{group.skills.map(skill => <span className="skill-chip" key={skill.name}>{skill.logo && <img src={`https://cdn.simpleicons.org/${skill.logo}/${skill.color}`} alt="" loading="lazy"/>}{skill.name}</span>)}</div></article>; })}
           </div>
           <p className="skills-footnote"><Braces size={15}/> Technologies and tools applied across personal and product development work.</p>
         </section>

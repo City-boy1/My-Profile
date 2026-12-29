@@ -156,3 +156,9 @@ body{
  .project-shot figcaption{font-size:7px;left:4px;right:4px;bottom:4px;padding:5px 3px}
  .project-screenshot-grid.count-1{padding-left:25px;padding-right:25px}
 }
+
+
+/* Fixed navigation: stays visible while the page scrolls */
+.topbar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:100;width:min(1280px,calc(100% - 64px));background:rgba(8,13,18,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.site-shell{padding-top:88px}
+@media(max-width:640px){.topbar{width:calc(100% - 38px);top:0}.site-shell{padding-top:72px}.nav-links{top:72px}}

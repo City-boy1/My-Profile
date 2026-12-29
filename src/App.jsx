@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Code2, Github, Linkedin,
   Mail, Menu, X, Sparkles, Layers3, MonitorSmartphone, Terminal,

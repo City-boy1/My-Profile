@@ -28,5 +28,6 @@ This project can be deployed as a Vite static site on Vercel. Use:
 - Name: Asiedu Seth
 - Email: kojobuilds@gmail.com
 - GitHub: https://github.com/City-boy1
+- LinkedIn: https://www.linkedin.com/in/asiedu-seth-56872544b/
 
-Update project links and add a professional headshot, LinkedIn URL, and résumé when ready.
+LinkedIn is now connected in the portfolio. The initial CV draft is available separately; update it with a phone number, dates, coursework, certifications, and any experience before formal use.

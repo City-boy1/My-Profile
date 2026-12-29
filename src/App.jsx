@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Code2, Github, Linkedin,
   Mail, Menu, X, Sparkles, Layers3, MonitorSmartphone, Terminal,
@@ -67,11 +66,6 @@ const skillGroups = [
   { title: 'Tools & workflow', icon: GitBranch, skills: ['Git', 'GitHub', 'Vite', 'API integration', 'Debugging', 'Deployment basics'] }
 ];
 
-const reveal = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } }
-};
-
 function SectionHeading({ eyebrow, title, note }) {
   return (
     <div className="section-heading">
@@ -115,7 +109,7 @@ function App() {
       <main>
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
-            <motion.div initial="hidden" animate="show" variants={reveal}>
+            <div>
               <div className="availability"><span className="pulse-dot"/> AVAILABLE FOR SELECT PROJECTS & COLLABORATIONS</div>
               <p className="hero-kicker">HELLO, I'M</p>
               <h1>Asiedu <span>Seth.</span></h1>
@@ -126,16 +120,16 @@ function App() {
                 <a className="button button-quiet" href="#contact">Get in touch <ArrowRight size={16}/></a>
               </div>
               <div className="hero-meta"><span><i/> BASED IN GHANA</span><span>FRONTEND · BACKEND · FULL-STACK</span></div>
-            </motion.div>
+            </div>
           </div>
-          <motion.div className="hero-art" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8, delay: .15 }}>
+          <div className="hero-art"}}>
             <div className="art-grid"/>
             <div className="art-orbit orbit-a"/><div className="art-orbit orbit-b"/>
             <div className="art-center"><span className="art-monogram">AS</span><span className="art-caption">IDEAS INTO<br/>INTERFACES</span></div>
             <div className="float-card float-code"><Code2 size={16}/><span>const idea = build();</span></div>
             <div className="float-card float-stack"><span className="stack-dot"/> LEARNING · BUILDING · IMPROVING</div>
             <div className="art-index">PORTFOLIO / 2026</div>
-          </motion.div>
+          </div>
           <a href="#about" className="scroll-cue"><ArrowDown size={14}/> SCROLL TO EXPLORE</a>
         </section>
 
@@ -150,7 +144,7 @@ function App() {
         <section className="skills section-wrap section-block" id="skills">
           <SectionHeading eyebrow="02 / MY TOOLKIT" title={<>Tools I use to<br/><span>bring ideas to life.</span></>} note="My current focus is the MERN stack: MongoDB, Express.js, React, and Node.js, alongside HTML, CSS, and JavaScript."/>
           <div className="skill-grid">
-            {skillGroups.map((group, index) => { const Icon = group.icon; return <motion.article className="skill-card" key={group.title} initial="hidden" whileInView="show" viewport={{ once: true, amount: .25 }} variants={reveal} transition={{ delay: index * .08 }}><div className="skill-card-top"><span className="skill-icon"><Icon size={19}/></span><span className="skill-number">0{index + 1}</span></div><h3>{group.title}</h3><div className="skill-list">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></motion.article>; })}
+            {skillGroups.map((group, index) => { const Icon = group.icon; return <article className="skill-card" key={group.title}><div className="skill-card-top"><span className="skill-icon"><Icon size={19}/></span><span className="skill-number">0{index + 1}</span></div><h3>{group.title}</h3><div className="skill-list">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></article>; })}
           </div>
           <p className="skills-footnote"><Braces size={15}/> Technologies and tools applied across personal and product development work.</p>
         </section>
@@ -158,10 +152,10 @@ function App() {
         <section className="projects section-wrap section-block" id="projects">
           <SectionHeading eyebrow="03 / SELECTED WORK" title={<>Ideas becoming<br/><span>real projects.</span></>} note="Selected products and applications demonstrating my approach to frontend, backend, and full-stack development."/>
           <div className="project-list">
-            {projects.map((project, index) => <motion.article className="project-card" key={project.name} initial="hidden" whileInView="show" viewport={{ once: true, amount: .12 }} variants={reveal} transition={{ delay: index * .06 }}>
+            {projects.map((project, index) => <article className="project-card" key={project.name}>
               <ProjectVisual project={project}/>
               <div className="project-info"><div className="project-meta"><span>{project.number} / {project.type}</span><span className="project-status">{project.status}</span></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-stack">{project.stack.map(item => <span key={item}>{item}</span>)}</div><div className="project-links">{project.link ? <a href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} <ExternalLink size={14}/></a> : <span className="project-private">Details available on request</span>}</div></div>
-            </motion.article>)}
+            </article>)}
           </div>
         </section>
 

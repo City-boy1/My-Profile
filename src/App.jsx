@@ -52,7 +52,7 @@ const projects = [
     type: 'Multi-tenant business application',
     description: 'A pharmacy management application with a dedicated frontend and API backend. The backend is built around tenant-aware data, authenticated access and operational data handling for pharmacy workflows.',
     stack: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'CSV / Excel'],
-    status: 'Built in progress',
+    status: 'In development',
     links: [
       { label: 'Frontend', url: 'https://github.com/City-boy1/Pharmacy-Frontend-' },
       { label: 'Backend', url: 'https://github.com/City-boy1/PHARMACY-BACKEND' }
@@ -103,8 +103,6 @@ function ProjectVisual({ project }) {
       {project.visual === 'shop' && <div className="shop-ui"><div className="shop-banner">Good things,<br/>beautifully made.</div><div className="shop-products"><span /><span /><span /></div><div className="shop-pill">EXPLORE COLLECTION <ArrowUpRight size={12}/></div></div>}
       {project.visual === 'ai' && <div className="ai-ui"><div className="ai-orbit orbit-one" /><div className="ai-orbit orbit-two" /><div className="ai-core"><Sparkles size={28}/></div><span className="ai-label">IMAGINE → CREATE</span></div>}
       {project.visual === 'store' && <div className="store-ui"><div className="store-nav">PRODUCTS <span>＋</span></div><div className="store-items"><span /><span /><span /></div><div className="store-lines"><i/><i/><i/></div></div>}
-      {project.visual === 'pharmacy' && <div className="project-concept pharmacy-concept"><span className="concept-symbol">✚</span><b>PHARMACY</b><small>INVENTORY · SALES · MANAGEMENT</small><div className="concept-bars"><i/><i/><i/></div></div>}
-      {project.visual === 'church' && <div className="project-concept church-concept"><span className="concept-symbol">✦</span><b>LIGHTHOUSE</b><small>CHURCH WEBSITE & ADMIN</small><div className="concept-bars"><i/><i/><i/></div></div>
       {project.visual === 'pharmacy' && <div className="project-concept pharmacy-concept"><span className="concept-symbol">✚</span><b>PHARMACY</b><small>INVENTORY · SALES · MANAGEMENT</small><div className="concept-bars"><i/><i/><i/></div></div>}
       {project.visual === 'church' && <div className="project-concept church-concept"><span className="concept-symbol">✦</span><b>LIGHTHOUSE</b><small>CHURCH WEBSITE & ADMIN</small><div className="concept-bars"><i/><i/><i/></div></div>}
       </div>

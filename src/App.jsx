@@ -18,8 +18,8 @@ const projects = [
     description: 'A digital marketplace concept connecting people who create useful templates with people who need them, with an integrated browser-based editing experience.',
     stack: ['React', 'Node.js', 'Express', 'Prisma', 'Payments'],
     status: 'In development',
-    link: 'https://github.com/City-boy1/flowva-frontend',
-    linkLabel: 'Frontend repository',
+    link: null,
+    linkLabel: null,
     accent: 'mint',
     visual: 'market'
   },
@@ -99,7 +99,7 @@ function ProjectVisual({ project }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
-  const nav = [['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'], ['Contact', '#contact']];
+  const nav = [['About', '#about'], ['Expertise', '#skills'], ['Projects', '#projects'], ['Contact', '#contact']];
 
   return (
     <div className="site-shell">
@@ -116,16 +116,16 @@ function App() {
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
             <motion.div initial="hidden" animate="show" variants={reveal}>
-              <div className="availability"><span className="pulse-dot"/> OPEN TO LEARNING & BUILDING</div>
+              <div className="availability"><span className="pulse-dot"/> AVAILABLE FOR SELECT PROJECTS & COLLABORATIONS</div>
               <p className="hero-kicker">HELLO, I'M</p>
               <h1>Asiedu <span>Seth.</span></h1>
-              <h2>Computer Science student.<br/><em>Developer & builder.</em></h2>
-              <p className="hero-description">I'm a Computer Science student at Ghana Communication Technology University, learning to build useful web experiences across the frontend and backend.</p>
+              <h2>Full-Stack Developer.<br/><em>Building for the web.</em></h2>
+              <p className="hero-description">I design and develop web applications from the user interface to the server-side systems that power them. My work combines practical problem-solving, clean interfaces, and reliable functionality.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a>
                 <a className="button button-quiet" href="#contact">Get in touch <ArrowRight size={16}/></a>
               </div>
-              <div className="hero-meta"><span><i/> BASED IN GHANA</span><span>FOCUSED ON WEB DEVELOPMENT</span></div>
+              <div className="hero-meta"><span><i/> BASED IN GHANA</span><span>FRONTEND · BACKEND · FULL-STACK</span></div>
             </motion.div>
           </div>
           <motion.div className="hero-art" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8, delay: .15 }}>
@@ -142,8 +142,8 @@ function App() {
         <section className="about section-wrap section-block" id="about">
           <SectionHeading eyebrow="01 / A LITTLE ABOUT ME" title={<>Curious mind.<br/><span>Practical mindset.</span></>} note="I believe the best way to grow is to keep learning, keep experimenting, and build things that solve real problems."/>
           <div className="about-content">
-            <div className="about-lead"><span className="large-quote">“</span><p>I'm Asiedu Seth, a Computer Science student at Ghana Communication Technology University and an aspiring full-stack web developer based in Ghana.</p></div>
-            <div className="about-detail"><p>My journey is driven by curiosity: understanding how interfaces are made, how applications work behind the scenes, and how the two come together to create a smooth experience.</p><p>I learn by building. Each project gives me a chance to explore a new idea, strengthen my fundamentals, and get better at writing software that is useful, clear, and dependable.</p><div className="education-card"><span className="education-icon"><Braces size={18}/></span><div><span className="education-label">CURRENTLY STUDYING</span><b>BSc. Computer Science</b><small>Ghana Communication Technology University</small></div></div><div className="about-tags"><span>Curiosity first</span><span>Learn by building</span><span>Always improving</span></div></div>
+            <div className="about-lead"><span className="large-quote">“</span><p>I'm Asiedu Seth, a Full-Stack Developer based in Ghana and a Computer Science student at Ghana Communication Technology University.</p></div>
+            <div className="about-detail"><p>I work across the full web development process, from shaping responsive user interfaces to building server-side logic, APIs, and data-driven application features.</p><p>I approach development with a focus on usability, maintainable code, and solving real problems. I value thoughtful architecture, continuous improvement, and delivering experiences that work well across devices.</p><div className="education-card"><span className="education-icon"><Braces size={18}/></span><div><span className="education-label">CURRENTLY STUDYING</span><b>Computer Science</b><small>Ghana Communication Technology University</small></div></div><div className="about-tags"><span>Curiosity first</span><span>Learn by building</span><span>Always improving</span></div></div>
           </div>
         </section>
 
@@ -152,15 +152,15 @@ function App() {
           <div className="skill-grid">
             {skillGroups.map((group, index) => { const Icon = group.icon; return <motion.article className="skill-card" key={group.title} initial="hidden" whileInView="show" viewport={{ once: true, amount: .25 }} variants={reveal} transition={{ delay: index * .08 }}><div className="skill-card-top"><span className="skill-icon"><Icon size={19}/></span><span className="skill-number">0{index + 1}</span></div><h3>{group.title}</h3><div className="skill-list">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></motion.article>; })}
           </div>
-          <p className="skills-footnote"><Braces size={15}/> My toolkit is evolving as I take on more challenging projects.</p>
+          <p className="skills-footnote"><Braces size={15}/> Technologies and tools applied across personal and product development work.</p>
         </section>
 
         <section className="projects section-wrap section-block" id="projects">
-          <SectionHeading eyebrow="03 / SELECTED WORK" title={<>Ideas becoming<br/><span>real projects.</span></>} note="A selection of products and experiments I'm building, learning from, and improving."/>
+          <SectionHeading eyebrow="03 / SELECTED WORK" title={<>Ideas becoming<br/><span>real projects.</span></>} note="Selected products and applications demonstrating my approach to frontend, backend, and full-stack development."/>
           <div className="project-list">
             {projects.map((project, index) => <motion.article className="project-card" key={project.name} initial="hidden" whileInView="show" viewport={{ once: true, amount: .12 }} variants={reveal} transition={{ delay: index * .06 }}>
               <ProjectVisual project={project}/>
-              <div className="project-info"><div className="project-meta"><span>{project.number} / {project.type}</span><span className="project-status">{project.status}</span></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-stack">{project.stack.map(item => <span key={item}>{item}</span>)}</div><div className="project-links">{project.link ? <a href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} <ExternalLink size={14}/></a> : <span className="project-private">Project details coming soon</span>}</div></div>
+              <div className="project-info"><div className="project-meta"><span>{project.number} / {project.type}</span><span className="project-status">{project.status}</span></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-stack">{project.stack.map(item => <span key={item}>{item}</span>)}</div><div className="project-links">{project.link ? <a href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} <ExternalLink size={14}/></a> : <span className="project-private">Details available on request</span>}</div></div>
             </motion.article>)}
           </div>
         </section>
@@ -175,7 +175,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="footer section-wrap"><a className="brand" href="#home"><span className="brand-mark">AS<span>.</span></span><span className="brand-name">ASIEDU SETH</span></a><span className="footer-note">DESIGNED & BUILT WITH CURIOSITY.</span><span className="copyright">© 2026 ASIEDU SETH</span><a href="#home" className="back-top">BACK TO TOP ↑</a></footer>
+      <footer className="footer section-wrap"><a className="brand" href="#home"><span className="brand-mark">AS<span>.</span></span><span className="brand-name">ASIEDU SETH</span></a><span className="footer-note">DESIGNED & DEVELOPED WITH PURPOSE.</span><span className="copyright">© 2026 ASIEDU SETH</span><a href="#home" className="back-top">BACK TO TOP ↑</a></footer>
     </div>
   );
 }

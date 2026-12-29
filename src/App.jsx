@@ -94,7 +94,8 @@ function SectionHeading({ eyebrow, title, note }) {
 function ProjectVisual({ project }) {
   return (
     <div className={`project-visual ${project.accent} ${project.visual}`}>
-      {project.image ? <img className="project-screenshot" src={project.image} alt={`${project.name} interface screenshot`} loading="lazy" onError={e => { e.currentTarget.style.display = "none"; }} /> : <div className="project-placeholder"><Code2 size={34}/><span>BUILD IN PROGRESS</span></div>}
+      {project.image && <img className="project-screenshot" src={project.image} alt={`${project.name} interface screenshot`} loading="lazy" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.classList.add('image-failed'); }} />}
+      <div className="project-placeholder"><Code2 size={34}/><strong>{project.name}</strong><span>PROJECT SNAPSHOT</span></div>
       <div className="project-image-label">{project.name} / PRODUCT PREVIEW</div>
       <div className="visual-fallback" aria-hidden="true">
       <div className="visual-top"><span /><span /><span /><i>{project.name}</i></div>
@@ -102,6 +103,8 @@ function ProjectVisual({ project }) {
       {project.visual === 'shop' && <div className="shop-ui"><div className="shop-banner">Good things,<br/>beautifully made.</div><div className="shop-products"><span /><span /><span /></div><div className="shop-pill">EXPLORE COLLECTION <ArrowUpRight size={12}/></div></div>}
       {project.visual === 'ai' && <div className="ai-ui"><div className="ai-orbit orbit-one" /><div className="ai-orbit orbit-two" /><div className="ai-core"><Sparkles size={28}/></div><span className="ai-label">IMAGINE → CREATE</span></div>}
       {project.visual === 'store' && <div className="store-ui"><div className="store-nav">PRODUCTS <span>＋</span></div><div className="store-items"><span /><span /><span /></div><div className="store-lines"><i/><i/><i/></div></div>}
+      {project.visual === 'pharmacy' && <div className="project-concept pharmacy-concept"><span className="concept-symbol">✚</span><b>PHARMACY</b><small>INVENTORY · SALES · MANAGEMENT</small><div className="concept-bars"><i/><i/><i/></div></div>}
+      {project.visual === 'church' && <div className="project-concept church-concept"><span className="concept-symbol">✦</span><b>LIGHTHOUSE</b><small>CHURCH WEBSITE & ADMIN</small><div className="concept-bars"><i/><i/><i/></div></div>
       {project.visual === 'pharmacy' && <div className="project-concept pharmacy-concept"><span className="concept-symbol">✚</span><b>PHARMACY</b><small>INVENTORY · SALES · MANAGEMENT</small><div className="concept-bars"><i/><i/><i/></div></div>}
       {project.visual === 'church' && <div className="project-concept church-concept"><span className="concept-symbol">✦</span><b>LIGHTHOUSE</b><small>CHURCH WEBSITE & ADMIN</small><div className="concept-bars"><i/><i/><i/></div></div>}
       </div>

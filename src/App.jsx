@@ -122,7 +122,7 @@ function App() {
               <div className="hero-meta"><span><i/> BASED IN GHANA</span><span>FRONTEND · BACKEND · FULL-STACK</span></div>
             </div>
           </div>
-          <div className="hero-art"}}>
+          <div className="hero-art">
             <div className="art-grid"/>
             <div className="art-orbit orbit-a"/><div className="art-orbit orbit-b"/>
             <div className="art-center"><span className="art-monogram">AS</span><span className="art-caption">IDEAS INTO<br/>INTERFACES</span></div>

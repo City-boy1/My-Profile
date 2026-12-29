@@ -23,8 +23,8 @@ const projects = [
     ],
     accent: 'mint', visual: 'market',
     screenshots: [
-      { src: '/flowva.png', label: 'FLOWVA Marketplace' },
-      { src: '/flowva-editor.png', label: 'FLOWVA Editor' }
+      { src: '/images/flowva.png', label: 'FLOWVA Marketplace' },
+      { src: '/images/flowva-editor.png', label: 'FLOWVA Editor' }
     ]
   },
   {
@@ -37,7 +37,7 @@ const projects = [
       { label: 'Backend', url: 'https://github.com/City-boy1/lumora-backend' }
     ],
     accent: 'gold', visual: 'shop',
-    screenshots: [{ src: '/lumora.png', label: 'Lumora Market' }]
+    screenshots: [{ src: '/images/lumora.png', label: 'Lumora Market' }]
   },
   {
     number: '03', name: 'ShopLink',
@@ -50,7 +50,7 @@ const projects = [
       { label: 'Backend', url: 'https://github.com/City-boy1/Shop-link-backend' }
     ],
     accent: 'blue', visual: 'shop',
-    screenshots: [{ src: '/shop%20link.jpg', label: 'ShopLink Storefront' }]
+    screenshots: [{ src: '/images/shop%20link.jpg', label: 'ShopLink Storefront' }]
   },
   {
     number: '04', name: 'DELVA AI',
@@ -75,7 +75,7 @@ const projects = [
       { label: 'Backend', url: 'https://github.com/City-boy1/PHARMACY-BACKEND' }
     ],
     accent: 'yellow', visual: 'pharmacy',
-    screenshots: [{ src: '/pharmacy.png', label: 'Pharmacy Management System' }]
+    screenshots: [{ src: '/images/pharmacy.png', label: 'Pharmacy Management System' }]
   },
   {
     number: '06', name: 'Lighthouse Church',
@@ -88,7 +88,7 @@ const projects = [
       { label: 'Backend', url: 'https://github.com/City-boy1/LIGHT-HOUSE-BACKEND' }
     ],
     accent: 'gold', visual: 'church',
-    screenshots: [{ src: '/lighthouse.png', label: 'Lighthouse Church' }]
+    screenshots: [{ src: '/images/lighthouse.png', label: 'Lighthouse Church' }]
   }
 ];
 
@@ -161,7 +161,7 @@ function App() {
             </div>
           </div>
           <div className="hero-art hero-portrait">
-            <div className="portrait-frame"><div className="portrait-fallback" aria-hidden="true">AS<span>.</span></div><img src="/asiedu-seth.webp" alt="Portrait of Asiedu Seth" fetchPriority="high" onError={e => { e.currentTarget.style.display = "none"; }}/><span className="portrait-tag">ASIEDU SETH · DEVELOPER</span></div>
+            <div className="portrait-frame"><div className="portrait-fallback" aria-hidden="true">AS<span>.</span></div><img src="/images/asiedu-seth.webp" alt="Portrait of Asiedu Seth" fetchPriority="high" onError={e => { e.currentTarget.style.display = "none"; }}/><span className="portrait-tag">ASIEDU SETH · DEVELOPER</span></div>
             <div className="portrait-glow"/>
             <div className="portrait-orbit orbit-a" aria-hidden="true"/><div className="portrait-orbit orbit-b" aria-hidden="true"/>
             <div className="float-chip chip-react"><span>⚛</span> REACT</div><div className="float-chip chip-api"><span>⌘</span> API BUILDER</div><div className="float-chip chip-js"><span>JS</span> JAVASCRIPT</div><div className="float-spark spark-one">✦</div><div className="float-spark spark-two">✧</div>

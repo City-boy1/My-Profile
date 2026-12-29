@@ -300,3 +300,43 @@ body{
 @keyframes delva-float{0%,100%{transform:perspective(900px) rotateY(-5deg) rotateX(2deg) translateY(0)}50%{transform:perspective(900px) rotateY(-2deg) rotateX(1deg) translateY(-8px)}}
 @keyframes delva-blink{to{opacity:0}}
 @media(max-width:650px){.ai-ui{padding:25px 12px 48px}.delva-code-body{padding:23px 13px 20px;gap:13px 7px}.delva-code-body code{font-size:9px}.delva-code-window{transform:none}}
+
+/* Keep every floating label inside its own lane around the portrait */
+.hero-art.hero-portrait{overflow:visible;min-width:0}
+.portrait-frame{z-index:3}
+.portrait-orbit{width:390px;height:230px;transform:translate(-50%,-50%) rotate(-18deg);z-index:1;animation:none!important}
+.portrait-orbit.orbit-b{width:350px;height:275px;transform:translate(-50%,-50%) rotate(48deg);animation:none!important}
+.portrait-orbit:before{animation:orbit-dot 12s linear infinite;transform-origin:190px 110px}
+.portrait-orbit.orbit-b:before{animation:orbit-dot-reverse 15s linear infinite;transform-origin:-145px -70px}
+.chip-react{top:8%;left:1%}
+.chip-api{top:29%;right:0;left:auto}
+.chip-js{left:0;bottom:9%}
+.float-code{top:7%;right:0;left:auto;z-index:6}
+.float-stack{bottom:4%;left:auto;right:0;z-index:6}
+.float-chip,.float-card{max-width:calc(100% - 18px)}
+@keyframes orbit-dot{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes orbit-dot-reverse{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+.delva-code-mark{font:800 13px var(--mono);letter-spacing:-2px;color:#c7b5ff;margin-left:4px;text-shadow:0 0 12px rgba(169,154,255,.5)}
+.delva-code-top b{margin-left:auto}
+.delva-code-window{position:relative;z-index:2}
+@media(max-width:850px){
+ .hero-art.hero-portrait{transform:none;margin-left:0}
+ .portrait-orbit{width:min(390px,94%);height:205px}
+ .portrait-orbit.orbit-b{width:min(350px,86%);height:245px}
+ .float-code{top:4%;right:0}
+ .chip-api{top:31%;right:0}
+ .float-stack{right:0;bottom:3%}
+}
+@media(max-width:640px){
+ .hero-art.hero-portrait{height:430px;overflow:visible}
+ .portrait-frame{width:74%;height:390px}
+ .portrait-orbit{width:94%;height:175px}
+ .portrait-orbit.orbit-b{width:86%;height:225px}
+ .chip-react{top:7%;left:0}
+ .chip-api{top:28%;right:0}
+ .chip-js{left:0;bottom:8%}
+ .float-code{top:3%;right:0}
+ .float-stack{right:0;bottom:2%}
+ .float-chip{padding:8px 9px;font-size:7px}
+ .float-card{padding:9px 10px;font-size:7px}
+}

@@ -8,6 +8,7 @@ import {
 
 const email = 'kojobuilds@gmail.com';
 const github = 'https://github.com/City-boy1';
+const linkedin = 'https://www.linkedin.com/in/asiedu-seth-56872544b/';
 
 const projects = [
   {
@@ -61,9 +62,9 @@ const projects = [
 ];
 
 const skillGroups = [
-  { title: 'Frontend', icon: MonitorSmartphone, skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Vite', 'Responsive UI'] },
-  { title: 'Backend', icon: Terminal, skills: ['Node.js', 'Express.js', 'REST APIs', 'Authentication', 'MongoDB', 'Prisma'] },
-  { title: 'Tools & workflow', icon: GitBranch, skills: ['Git', 'GitHub', 'VS Code', 'API integration', 'Debugging', 'Deployment basics'] }
+  { title: 'Frontend', icon: MonitorSmartphone, skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Responsive UI'] },
+  { title: 'Backend & data', icon: Terminal, skills: ['Node.js', 'Express.js', 'MongoDB', 'REST APIs'] },
+  { title: 'Tools & workflow', icon: GitBranch, skills: ['Git', 'GitHub', 'Vite', 'API integration', 'Debugging', 'Deployment basics'] }
 ];
 
 const reveal = {
@@ -118,8 +119,8 @@ function App() {
               <div className="availability"><span className="pulse-dot"/> OPEN TO LEARNING & BUILDING</div>
               <p className="hero-kicker">HELLO, I'M</p>
               <h1>Asiedu <span>Seth.</span></h1>
-              <h2>Developer in progress.<br/><em>Builder by nature.</em></h2>
-              <p className="hero-description">I enjoy turning ideas into useful digital experiences — from clean interfaces to the logic that makes products work.</p>
+              <h2>Computer Science student.<br/><em>Developer & builder.</em></h2>
+              <p className="hero-description">I'm a Computer Science student at Ghana Communication Technology University, learning to build useful web experiences across the frontend and backend.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a>
                 <a className="button button-quiet" href="#contact">Get in touch <ArrowRight size={16}/></a>
@@ -141,13 +142,13 @@ function App() {
         <section className="about section-wrap section-block" id="about">
           <SectionHeading eyebrow="01 / A LITTLE ABOUT ME" title={<>Curious mind.<br/><span>Practical mindset.</span></>} note="I believe the best way to grow is to keep learning, keep experimenting, and build things that solve real problems."/>
           <div className="about-content">
-            <div className="about-lead"><span className="large-quote">“</span><p>I'm Asiedu Seth, a Ghana-based aspiring full-stack developer with a strong interest in building products for the web.</p></div>
-            <div className="about-detail"><p>My journey is driven by curiosity: understanding how interfaces are made, how applications work behind the scenes, and how the two come together to create a smooth experience.</p><p>I learn by building. Each project gives me a chance to explore a new idea, strengthen my fundamentals, and get better at writing software that is useful, clear, and dependable.</p><div className="about-tags"><span>Curiosity first</span><span>Learn by building</span><span>Always improving</span></div></div>
+            <div className="about-lead"><span className="large-quote">“</span><p>I'm Asiedu Seth, a Computer Science student at Ghana Communication Technology University and an aspiring full-stack web developer based in Ghana.</p></div>
+            <div className="about-detail"><p>My journey is driven by curiosity: understanding how interfaces are made, how applications work behind the scenes, and how the two come together to create a smooth experience.</p><p>I learn by building. Each project gives me a chance to explore a new idea, strengthen my fundamentals, and get better at writing software that is useful, clear, and dependable.</p><div className="education-card"><span className="education-icon"><Braces size={18}/></span><div><span className="education-label">CURRENTLY STUDYING</span><b>BSc. Computer Science</b><small>Ghana Communication Technology University</small></div></div><div className="about-tags"><span>Curiosity first</span><span>Learn by building</span><span>Always improving</span></div></div>
           </div>
         </section>
 
         <section className="skills section-wrap section-block" id="skills">
-          <SectionHeading eyebrow="02 / MY TOOLKIT" title={<>Tools I use to<br/><span>bring ideas to life.</span></>} note="A growing toolkit shaped by hands-on practice and the products I'm working to build."/>
+          <SectionHeading eyebrow="02 / MY TOOLKIT" title={<>Tools I use to<br/><span>bring ideas to life.</span></>} note="My current focus is the MERN stack: MongoDB, Express.js, React, and Node.js, alongside HTML, CSS, and JavaScript."/>
           <div className="skill-grid">
             {skillGroups.map((group, index) => { const Icon = group.icon; return <motion.article className="skill-card" key={group.title} initial="hidden" whileInView="show" viewport={{ once: true, amount: .25 }} variants={reveal} transition={{ delay: index * .08 }}><div className="skill-card-top"><span className="skill-icon"><Icon size={19}/></span><span className="skill-number">0{index + 1}</span></div><h3>{group.title}</h3><div className="skill-list">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></motion.article>; })}
           </div>
@@ -170,7 +171,7 @@ function App() {
 
         <section className="contact section-wrap section-block" id="contact">
           <span className="eyebrow">05 / HAVE SOMETHING IN MIND?</span>
-          <div className="contact-layout"><div><h2>Let's make<br/><span>something useful.</span></h2><p>Have a project idea, an opportunity, or just want to connect? My inbox is open.</p></div><div className="contact-card"><span className="contact-label">EMAIL ME DIRECTLY</span><a className="email-link" href={`mailto:${email}`}>{email}<ArrowUpRight size={18}/></a><div className="contact-divider"/><a className="social-link" href={github} target="_blank" rel="noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={15}/></a><a className="social-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={18}/> LinkedIn <span className="coming-soon">Profile link to be added</span></a></div></div>
+          <div className="contact-layout"><div><h2>Let's make<br/><span>something useful.</span></h2><p>Have a project idea, an opportunity, or just want to connect? My inbox is open.</p></div><div className="contact-card"><span className="contact-label">EMAIL ME DIRECTLY</span><a className="email-link" href={`mailto:${email}`}>{email}<ArrowUpRight size={18}/></a><div className="contact-divider"/><a className="social-link" href={github} target="_blank" rel="noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={15}/></a><a className="social-link" href={linkedin} target="_blank" rel="noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={15}/></a></div></div>
         </section>
       </main>
 

@@ -12,19 +12,36 @@ const linkedin = 'https://www.linkedin.com/in/asiedu-seth-56872544b/';
 const projects = [
   {
     number: '01', name: 'FLOWVA',
-    type: 'Global creative marketplace · Template editor',
-    description: 'A global marketplace for discovering, buying and selling creative templates, with a connected browser editor. The product brings template discovery, creator accounts, checkout, downloads and editing into one workflow.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis'],
+    type: 'Global template marketplace · Browser editor',
+    description: 'A global marketplace for creators and buyers to discover, sell and purchase digital templates, with a connected browser-based editor. The experience brings creator onboarding, marketplace browsing, checkout, downloads and editing together.',
+    stack: ['React', 'JavaScript', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Solana / Helio'],
     status: 'In development',
     links: [
-      { label: 'Frontend', url: 'https://github.com/City-boy1/flowva-frontend' },
+      { label: 'Marketplace', url: 'https://github.com/City-boy1/flowva-frontend' },
       { label: 'Backend', url: 'https://github.com/City-boy1/flowva-backend' },
       { label: 'Editor', url: 'https://github.com/City-boy1/flowva-editor' }
     ],
-    accent: 'mint', visual: 'market', image: '/images/flowva-marketplace.webp'
+    accent: 'mint', visual: 'market',
+    screenshots: [
+      { src: '/images/flowva-marketplace.webp', label: 'FLOWVA Marketplace' },
+      { src: '/images/flowva-editor.webp', label: 'FLOWVA Editor' },
+      { src: '/images/flowva-signup.webp', label: 'Creator Signup' }
+    ]
   },
   {
-    number: '02', name: 'ShopLink',
+    number: '02', name: 'Lumora Market',
+    type: 'Online marketplace · Digital storefront',
+    description: 'A marketplace storefront experience focused on presenting products clearly and giving customers a smooth browsing journey. The supplied Lumora interface is shown as the project preview; backend services use an Express and MongoDB stack.',
+    stack: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT', 'AWS S3'],
+    status: 'In development',
+    links: [
+      { label: 'Backend', url: 'https://github.com/City-boy1/lumora-backend' }
+    ],
+    accent: 'gold', visual: 'shop',
+    screenshots: [{ src: '/images/lumora.webp', label: 'Lumora Market' }]
+  },
+  {
+    number: '03', name: 'ShopLink',
     type: 'Commerce platform · Business storefronts',
     description: 'A commerce platform that gives small businesses a public online storefront and tools to manage products, orders, customers, delivery and payments. Buyers can browse and order without creating an account.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'Paystack'],
@@ -33,12 +50,13 @@ const projects = [
       { label: 'Frontend', url: 'https://github.com/City-boy1/Shop-link-frontend' },
       { label: 'Backend', url: 'https://github.com/City-boy1/Shop-link-backend' }
     ],
-    accent: 'blue', visual: 'shop', image: '/images/shoplink-storefront.webp'
+    accent: 'blue', visual: 'shop',
+    screenshots: [{ src: '/images/shoplink-storefront.webp', label: 'ShopLink Storefront' }]
   },
   {
-    number: '03', name: 'DELVA AI',
+    number: '04', name: 'DELVA AI',
     type: 'AI creative studio · Video generation',
-    description: 'An AI creative studio being developed for text-to-video and image-to-video workflows. Its planned generation pipeline uses ComfyUI and Wan 2.2, with a separate API for job submission, progress and output retrieval.',
+    description: 'An AI creative studio being developed for text-to-video and image-to-video workflows. The planned generation pipeline uses ComfyUI and Wan 2.2, with a separate API for job submission, progress and output retrieval.',
     stack: ['React', 'Vite', 'Node.js', 'Express', 'ComfyUI', 'Wan 2.2'],
     status: 'Phase 1',
     links: [
@@ -48,10 +66,10 @@ const projects = [
     accent: 'violet', visual: 'ai'
   },
   {
-    number: '04', name: 'Pharmacy Management System',
+    number: '05', name: 'Pharmacy Management System',
     type: 'Multi-tenant business application',
-    description: 'A pharmacy management application with a dedicated frontend and API backend. The backend is built around tenant-aware data, authenticated access and operational data handling for pharmacy workflows.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'CSV / Excel'],
+    description: 'A pharmacy management application with a dedicated frontend and API backend, designed around tenant-aware data, authenticated access and day-to-day pharmacy operations.',
+    stack: ['JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'CSV / Excel'],
     status: 'In development',
     links: [
       { label: 'Frontend', url: 'https://github.com/City-boy1/Pharmacy-Frontend-' },
@@ -60,10 +78,10 @@ const projects = [
     accent: 'yellow', visual: 'pharmacy'
   },
   {
-    number: '05', name: 'Lighthouse Church',
+    number: '06', name: 'Lighthouse Church',
     type: 'Church website · Admin dashboard',
-    description: 'A public church website paired with an admin dashboard and API backend. The system supports content and media management, with protected admin access and cloud-hosted media.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Cloudinary', 'JWT'],
+    description: 'A public church website paired with an admin dashboard and API backend, supporting content and media management with protected administrator access.',
+    stack: ['JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Cloudinary', 'JWT'],
     status: 'Deployed project',
     links: [
       { label: 'Frontend', url: 'https://github.com/City-boy1/LIGHT-HOUSE-FRONTEND' },
@@ -94,8 +112,7 @@ function SectionHeading({ eyebrow, title, note }) {
 function ProjectVisual({ project }) {
   return (
     <div className={`project-visual ${project.accent} ${project.visual}`}>
-      {project.image && <img className="project-screenshot" src={project.image} alt={`${project.name} interface screenshot`} loading="lazy" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.classList.add('image-failed'); }} />}
-      <div className="project-placeholder"><Code2 size={34}/><strong>{project.name}</strong><span>PROJECT SNAPSHOT</span></div>
+      {project.screenshots?.length > 0 ? <div className={`project-screenshot-grid count-${project.screenshots.length}`}>{project.screenshots.map((shot, i) => <figure className="project-shot" key={shot.src}><img src={shot.src} alt={shot.label} loading="lazy" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.classList.add('image-failed'); }} /><figcaption>{shot.label}</figcaption></figure>)}</div> : <div className="project-placeholder"><Code2 size={34}/><strong>{project.name}</strong><span>PROJECT SNAPSHOT</span></div>}
       <div className="project-image-label">{project.name} / PRODUCT PREVIEW</div>
       <div className="visual-fallback" aria-hidden="true">
       <div className="visual-top"><span /><span /><span /><i>{project.name}</i></div>

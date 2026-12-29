@@ -65,7 +65,7 @@ const projects = [
 ];
 
 const skillGroups = [
-  { title: 'Frontend', icon: MonitorSmartphone, skills: [{name:'HTML5',logo:'html5',color:'E34F26'},{name:'CSS3',logo:'css3',color:'1572B6'},{name:'JavaScript',logo:'javascript',color:'F7DF1E'},{name:'React',logo:'react',color:'61DAFB'},{name:'Responsive UI'}] },
+  { title: 'Frontend', icon: MonitorSmartphone, skills: [{name:'HTML5',logo:'html5',color:'E34F26'},{name:'CSS3'},{name:'JavaScript',logo:'javascript',color:'F7DF1E'},{name:'React',logo:'react',color:'61DAFB'},{name:'Responsive UI'}] },
   { title: 'Backend & data', icon: Terminal, skills: [{name:'Node.js',logo:'nodedotjs',color:'5FA04E'},{name:'Express.js',logo:'express',color:'FFFFFF'},{name:'MongoDB',logo:'mongodb',color:'47A248'},{name:'REST APIs'}] },
   { title: 'Tools & workflow', icon: GitBranch, skills: [{name:'Git',logo:'git',color:'F05032'},{name:'GitHub',logo:'github',color:'FFFFFF'},{name:'Vite',logo:'vite',color:'646CFF'},{name:'API integration'},{name:'Debugging'},{name:'Deployment basics'}] }
 ];
@@ -85,7 +85,7 @@ function SectionHeading({ eyebrow, title, note }) {
 function ProjectVisual({ project }) {
   return (
     <div className={`project-visual ${project.accent} ${project.visual}`}>
-      {project.image ? <img className="project-screenshot" src={project.image} alt={`${project.name} interface screenshot`} loading="lazy" /> : <div className="project-placeholder"><Code2 size={34}/><span>BUILD IN PROGRESS</span></div>}
+      {project.image ? <img className="project-screenshot" src={project.image} alt={`${project.name} interface screenshot`} loading="lazy" onError={e => { e.currentTarget.style.display = "none"; }} /> : <div className="project-placeholder"><Code2 size={34}/><span>BUILD IN PROGRESS</span></div>}
       <div className="project-image-label">{project.name} / PRODUCT PREVIEW</div>
       <div className="visual-fallback" aria-hidden="true">
       <div className="visual-top"><span /><span /><span /><i>{project.name}</i></div>
@@ -131,7 +131,7 @@ function App() {
             </div>
           </div>
           <div className="hero-art hero-portrait">
-            <div className="portrait-frame"><img src="/images/asiedu-seth.webp" alt="Portrait of Asiedu Seth" fetchPriority="high"/><span className="portrait-tag">ASIEDU SETH · DEVELOPER</span></div>
+            <div className="portrait-frame"><div className="portrait-fallback" aria-hidden="true">AS<span>.</span></div><img src="/images/asiedu-seth.webp" alt="Portrait of Asiedu Seth" fetchPriority="high" onError={e => { e.currentTarget.style.display = "none"; }}/><span className="portrait-tag">ASIEDU SETH · DEVELOPER</span></div>
             <div className="portrait-glow"/>
             
             <div className="float-card float-code"><Code2 size={16}/><span>const idea = build();</span></div>

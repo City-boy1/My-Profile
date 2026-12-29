@@ -72,3 +72,4 @@ body{background:radial-gradient(ellipse at 78% 12%,rgba(36,68,53,.3),transparent
 .project-visual img{background:#111d24}
 .portrait-frame img{object-position:center 20%}
 @media(max-width:640px){.skill-chip img{width:14px;height:14px;flex-basis:14px}}
+.portrait-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(100px,18vw,190px);font-weight:850;letter-spacing:-.12em;color:rgba(237,255,222,.9);background:radial-gradient(circle at 50% 35%,rgba(184,255,77,.18),transparent 35%),linear-gradient(145deg,#26372e,#111b20);z-index:1}.portrait-fallback span{color:var(--green)}.portrait-frame img{position:relative;z-index:2}.portrait-tag{z-index:4}

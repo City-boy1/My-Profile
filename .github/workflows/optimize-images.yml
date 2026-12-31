@@ -1,0 +1,52 @@
+name: Optimize portfolio screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/images/**"
+      - ".github/workflows/optimize-images.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Convert project screenshots to optimized WebP
+        run: |
+          npm install --no-save sharp
+          node --input-type=module <<'NODE'
+          import sharp from 'sharp';
+          import { readdir } from 'node:fs/promises';
+          import { join, extname, basename } from 'node:path';
+          const dir = 'public/images';
+          const files = await readdir(dir);
+          for (const file of files) {
+            if (!/\.(png|jpe?g)$/i.test(file)) continue;
+            if (/asiedu-seth/i.test(file)) continue;
+            const input = join(dir, file);
+            const output = join(dir, basename(file, extname(file)) + '.webp');
+            await sharp(input)
+              .rotate()
+              .resize({ width: 1600, height: 1200, fit: 'inside', withoutEnlargement: true })
+              .webp({ quality: 80, effort: 6 })
+              .toFile(output);
+          }
+          NODE
+      - name: Commit optimized screenshots
+        run: |
+          if [ -n "$(git status --porcelain public/images)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/images/*.webp
+            git commit -m "Optimize portfolio project screenshots"
+            git push
+          fi

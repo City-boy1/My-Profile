@@ -114,7 +114,7 @@ function SectionHeading({ eyebrow, title, note }) {
 function ProjectVisual({ project }) {
   return (
     <div className={`project-visual ${project.accent} ${project.visual}`}>
-      {project.screenshots?.length > 0 ? <div className={`project-screenshot-grid count-${project.screenshots.length}`}>{project.screenshots.map((shot, i) => <figure className="project-shot" key={shot.src}><img src={shot.src} alt={shot.label} loading="lazy" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.classList.add('image-failed'); }} /><figcaption>{shot.label}</figcaption></figure>)}</div> : <div className="project-placeholder"><Code2 size={34}/><strong>{project.name}</strong><span>PROJECT SNAPSHOT</span></div>}
+      {project.screenshots?.length > 0 ? <div className={`project-screenshot-grid count-${project.screenshots.length}`}>{project.screenshots.map((shot, i) => <figure className="project-shot" key={shot.src}><img src={shot.src} alt={shot.label} loading={project.number === "01" ? "eager" : "lazy"} decoding="async" fetchPriority={project.number === "01" ? "high" : "low"} onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.classList.add('image-failed'); }} /><figcaption>{shot.label}</figcaption></figure>)}</div> : <div className="project-placeholder"><Code2 size={34}/><strong>{project.name}</strong><span>PROJECT SNAPSHOT</span></div>}
       <div className="project-image-label">{project.name} / PRODUCT PREVIEW</div>
       <div className="visual-fallback" aria-hidden="true">
       <div className="visual-top"><span /><span /><span /><i>{project.name}</i></div>
